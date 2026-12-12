@@ -1,0 +1,8 @@
+# 공개 저장소: 비밀값이 든 파일은 절대 올리지 않는다
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+node_modules/
