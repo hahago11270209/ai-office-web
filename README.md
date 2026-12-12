@@ -42,9 +42,12 @@ window.AI_OFFICE_CONFIG = {
    git add -A && git commit -m "feat: AI 비서실 대시보드"
    git push origin main
    ```
-2. **GitHub Pages 켜기**
-   Settings → Pages → Source: `Deploy from a branch` → Branch: `main` / `/ (root)` → Save
-   (또는 `gh api -X POST repos/<아이디>/ai-office-web/pages -f 'source[branch]=main' -f 'source[path]=/'`)
+2. **GitHub Pages**
+   - 이 저장소는 `gh-pages` 브랜치에서 배포되도록 설정되어 있습니다(푸시하면 자동 활성화).
+   - `main` 을 고친 뒤에는 `git push origin main:gh-pages` 로 배포본도 같이 갱신하세요.
+   - Settings → Pages 에서 Branch 를 `main` / `/ (root)` 로 바꿔도 됩니다.
+   - (참고: GitHub App 토큰으로는 Pages 생성 API 가 403 이라, `gh-pages` 브랜치 푸시로 활성화했습니다.)
+   - 배포 주소: `https://hahago11270209.github.io/ai-office-web/`
 3. **Google Cloud Console**
    - OAuth 2.0 웹 클라이언트의 **승인된 JavaScript 원본**에 대시보드 주소 추가
      `https://hahago11270209.github.io`
