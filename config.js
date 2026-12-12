@@ -9,10 +9,10 @@
 window.AI_OFFICE_CONFIG = {
   // ① Google Cloud Console > 사용자 인증 정보 > OAuth 2.0 웹 클라이언트 ID
   //    (릴레이 서버의 GOOGLE_CLIENT_ID 환경변수와 같은 값)
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+  GOOGLE_CLIENT_ID: "636652724564-qbsc4p0h5tsbjajopungemg20bqjfhkm.apps.googleusercontent.com",
 
   // ② Render 릴레이 주소 (끝에 / 없이)
-  RELAY_BASE_URL: "https://YOUR-RELAY.onrender.com",
+  RELAY_BASE_URL: "https://ai-office-relay-rtu5.onrender.com",
 
   // ③ 폴링 주기 (ms) ─ 기본값 그대로 두면 됩니다.
   OFFICE_POLL_MS: 25000, // 비서실 지시 : 답변 확인 주기
