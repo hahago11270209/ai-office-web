@@ -422,9 +422,7 @@
       pills[j].classList.toggle("is-active", Number(pills[j].getAttribute("data-turns")) === state.turns);
     }
     $("room-input").placeholder =
-      state.mode === "meeting"
-        ? "회의 주제나 지시를 적으면 " + state.turns + "턴으로 이어서 물어봐요"
-        : "뮤즈에게 한 가지만 물어보세요";
+      state.mode === "meeting" ? "회의 주제나 지시를 적어 주세요" : "뮤즈에게 한 가지만 물어보세요";
   }
 
   /* ── 탭 1 : 비서실 지시 ──────────────────────────────────── */
@@ -476,16 +474,15 @@
     } else if (message.status === "done") {
       body.appendChild(make("div", "msg-bubble", message.text || "(답변이 비어 있어요)"));
     } else {
-      body.appendChild(make("div", "msg-bubble", "…"));
-      var row2 = make("div", "waiting");
-      row2.appendChild(document.createTextNode("답변을 기다려요"));
+      var waiting = make("div", "waiting");
+      waiting.appendChild(document.createTextNode("답변을 기다려요"));
       var dots = make("span", "dots");
       dots.setAttribute("aria-hidden", "true");
       dots.appendChild(make("i"));
       dots.appendChild(make("i"));
       dots.appendChild(make("i"));
-      row2.appendChild(dots);
-      body.appendChild(row2);
+      waiting.appendChild(dots);
+      body.appendChild(waiting);
     }
 
     if (message.status === "done" && message.at) {
@@ -748,7 +745,7 @@
     var opts = options || {};
     if (!state.session || state.room.syncing) return Promise.resolve();
     state.room.syncing = true;
-    setRoomStatus("동기화 중…", false);
+    if (!opts.quiet) setRoomStatus("동기화 중…", false);
     return api("/api/agent-chat/feed?limit=100")
       .then(function (data) {
         var items = data.items || [];

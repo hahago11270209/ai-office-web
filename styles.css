@@ -717,7 +717,7 @@ button {
   color: #fff;
 }
 
-/* ── 정리(간결 보기) ───────────────────────────────────────── */
+/* ── 정리(간결 보기) : 이름·시각·기다림 줄을 걷어내고 답변만 남긴다 ── */
 
 .room-thread.is-compact {
   gap: 9px;
@@ -729,11 +729,8 @@ button {
   display: none;
 }
 
-.room-thread.is-compact .msg-bubble {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.room-thread.is-compact .avatar {
+  margin-top: 0;
 }
 
 /* ── 토스트 ────────────────────────────────────────────────── */
